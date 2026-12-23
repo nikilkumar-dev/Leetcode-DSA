@@ -1,22 +1,18 @@
 class Solution {
     public int mostFrequentEven(int[] nums) {
-        HashMap<Integer, Integer> map = new HashMap<>();
+        int[] freq = new int[100001];
 
         for (int x : nums) {
-            map.put(x, map.getOrDefault(x, 0) + 1);
+            freq[x]++;
         }
 
-        int maxFreq = 0;
+        int max = 0;
         int ans = -1;
 
-        for (int x : map.keySet()) {
-            if (x % 2 == 0) {
-                int freq = map.get(x);
-
-                if (freq > maxFreq || (freq == maxFreq && x < ans)) {
-                    maxFreq = freq;
-                    ans = x;
-                }
+        for (int i = 0; i <= 100000; i += 2) {
+            if (freq[i] > max) {
+                max = freq[i];
+                ans = i;
             }
         }
 
