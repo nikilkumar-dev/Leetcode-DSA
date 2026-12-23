@@ -1,11 +1,28 @@
 class Solution {
     public int maxProduct(int[] nums) {
-        int max=Integer.MIN_VALUE;
+        int max = Integer.MIN_VALUE;
+        int maxSoFar = 1;
+
         for (int i = 0; i < nums.length; i++) {
-            int prod = 1;
-            for (int j = i; j < nums.length; j++) {
-                prod = prod * nums[j];
-                max = Math.max(prod, max);
+            maxSoFar *= nums[i];
+
+            if (maxSoFar > max) {
+                max = maxSoFar;
+            }
+            if (maxSoFar == 0) {
+                maxSoFar = 1;
+            }
+        }
+
+        maxSoFar = 1;
+        for (int i = nums.length - 1; i >= 0; i--) {
+            maxSoFar *= nums[i];
+
+            if (maxSoFar > max) {
+                max = maxSoFar;
+            }
+            if (maxSoFar == 0) {
+                maxSoFar = 1;
             }
         }
 
