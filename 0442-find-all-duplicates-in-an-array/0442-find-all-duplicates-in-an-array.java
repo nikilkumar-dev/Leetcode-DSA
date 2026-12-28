@@ -1,19 +1,19 @@
 class Solution {
     public List<Integer> findDuplicates(int[] nums) {
-        int n = nums.length;
-        List<Integer> list = new ArrayList<>();
-        HashMap<Integer, Integer> map = new HashMap<>();
+        List<Integer> res = new ArrayList<>();
 
-        for (int x : nums) {
-            map.put(x, map.getOrDefault(x, 0) + 1);
-        }
+        for (int i = 0; i < nums.length; i++) {
+            int num = Math.abs(nums[i]);
+            int idx = num - 1;
 
-        for (int x : map.keySet()) {
-            if (map.get(x) == 2) {
-                list.add(x);
+            if (nums[idx] < 0) {
+                res.add(num);
+            }else{
+                nums[idx]=nums[idx] * -1;
             }
         }
 
-        return list;
+        return res;
+
     }
 }
