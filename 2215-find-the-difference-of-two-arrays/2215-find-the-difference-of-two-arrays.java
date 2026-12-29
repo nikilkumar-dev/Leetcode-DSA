@@ -13,20 +13,18 @@ class Solution {
             set2.add(x);
         }
 
-        for (int x : nums1) {
-            if (!set2.contains(x) && !list1.contains(x)) {
+        for (int x : set1) {
+            if (!set2.contains(x)) {
                 list1.add(x);
             }
         }
 
-        for (int x : nums2) {
-            if (!set1.contains(x) && !list2.contains(x)) {
+        for (int x : set2) {
+            if (!set1.contains(x)) {
                 list2.add(x);
             }
         }
     
-        return new ArrayList<>(Arrays.asList(
-            list1,list2
-        ));
+        return Arrays.asList(list1,list2);
     }
 }
