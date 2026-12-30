@@ -1,31 +1,42 @@
 class Solution {
+
+    public void quickSort(int[] arr, int low, int high) {
+
+        if (low < high) {
+            int j = partition(arr, low, high);
+
+            quickSort(arr, low, j);
+            quickSort(arr, j + 1, high);
+        }
+    }
+
+    private int partition(int[] arr, int low, int high) {
+
+        int pivot = arr[low];
+        int i = low - 1;
+        int j = high + 1;
+
+        while (true) {
+
+            do {
+                i++;
+            } while (arr[i] < pivot);
+
+            do {
+                j--;
+            } while (arr[j] > pivot);
+
+            if (i >= j) {
+                return j;
+            }
+
+            int temp = arr[i];
+            arr[i] = arr[j];
+            arr[j] = temp;
+        }   
+    }
+
     public void sortColors(int[] nums) {
-        //count 0 ,1 and 2
-        int count_0 = 0;
-        int count_1 = 0;
-        int count_2 = 0;
-
-        for (int x : nums) {
-            if (x == 0)
-                count_0++;
-            else if (x == 1)
-                count_1++;
-            else
-                count_2++;
-        }
-
-        //fill 0 
-        for (int i = 0; i < count_0; i++) {
-            nums[i] = 0;
-        }
-        //fill 1 
-        for (int i = count_0; i < count_0 + count_1; i++) {
-            nums[i] = 1;
-        }
-        //fill 2 
-        for (int i = count_0 + count_1; i < nums.length; i++) {
-            nums[i] = 2;
-        }
-
+        quickSort(nums,0,nums.length-1);        
     }
 }
