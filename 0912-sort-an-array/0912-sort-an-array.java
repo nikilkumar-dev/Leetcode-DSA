@@ -1,40 +1,53 @@
 class Solution {
 
-    private static int partition(int arr[], int low, int high) {
-        int pivot = arr[low];
-        int i = low - 1;
-        int j = high + 1;
+    public static void mergeSort(int arr[], int low, int high) {
+        if (low >= high)
+            return;
 
-        while (true) {
+        int mid = (low + high) / 2;
+        mergeSort(arr, low, mid);
+        mergeSort(arr, mid + 1, high);
+        merge(arr, low, mid, high);
 
-            do {
-                i++;
-            } while (arr[i] < pivot);
-            do {
-                j--;
-            } while (arr[j] > pivot);
-
-            if (i >= j) {
-                return j;
-            }
-
-            int temp = arr[i];
-            arr[i] = arr[j];
-            arr[j] = temp;
-        }
     }
 
-    public static void quickSort(int arr[], int low, int high) {
-        if (low < high) {
-            int pivot = partition(arr, low, high);
-            quickSort(arr, low, pivot);
-            quickSort(arr, pivot + 1, high);
+    private static void merge(int arr[], int low, int mid, int high) {
+        int temp[] = new int[high - low + 1];
+        int i = low;
+        int j = mid + 1;
+        int k = 0;
+
+        while (i <= mid && j <= high) {
+            if (arr[i] <= arr[j]) {
+                temp[k] = arr[i];
+                i++;
+            } else {
+                temp[k] = arr[j];
+                j++;
+            }
+            k++;
+        }
+
+        while (i <= mid) {
+            temp[k] = arr[i];
+            i++;
+            k++;
+        }
+
+        while (j <= high) {
+            temp[k] = arr[j];
+            j++;
+            k++;
+        }
+
+        for (int x = 0; x < temp.length; x++) {
+            arr[low + x] = temp[x];
         }
     }
 
     public int[] sortArray(int[] nums) {
-        quickSort(nums,0,nums.length-1);
-        
+        mergeSort(nums,0,nums.length-1);
+
         return nums;
-    }
+    }  
 }
